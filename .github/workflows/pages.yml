@@ -1,0 +1,102 @@
+name: Build and Deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build localized pages and sitemap
+        run: node scripts/build-i18n.mjs
+
+      - name: Validate generated HTML, JS, hreflang, and sitemap
+        run: |
+          node --check app.js
+          node --check i18n.js
+          node --check scripts/build-i18n.mjs
+          python3 - <<'PY'
+          import json, os, re, xml.etree.ElementTree as ET
+
+          expected_alts = {
+              'en': 'https://mtmr.sy/',
+              'ar': 'https://mtmr.sy/ar/',
+              'de': 'https://mtmr.sy/de/',
+              'x-default': 'https://mtmr.sy/',
+          }
+          pages = [
+              ('index.html', 'en', 'https://mtmr.sy/', '.'),
+              ('ar/index.html', 'ar', 'https://mtmr.sy/ar/', 'ar'),
+              ('de/index.html', 'de', 'https://mtmr.sy/de/', 'de'),
+          ]
+          for file_path, lang, canonical, base_dir in pages:
+              html = open(file_path, encoding='utf-8').read()
+              m_can = re.search(r'<link rel="canonical" href="([^"]+)">', html)
+              assert m_can and m_can.group(1) == canonical, f"{file_path}: bad canonical"
+              alts = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', html))
+              assert alts == expected_alts, f"{file_path}: hreflang mismatch {alts}"
+              ld = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+              assert len(ld) == 1
+              data = json.loads(ld[0])
+              profile = next(x for x in data['@graph'] if x['@type'] == 'ProfilePage')
+              assert profile['inLanguage'] == lang and profile['url'] == canonical
+              for attr_val in re.findall(r'(?:href|src)="([^"]+)"', html):
+                  if attr_val.startswith(('http://', 'https://', 'mailto:', '#')):
+                      continue
+                  clean = attr_val.split('#')[0].split('?')[0]
+                  target = os.path.normpath(os.path.join(base_dir, clean))
+                  assert os.path.exists(target), f"{file_path}: missing {attr_val}"
+
+          tree = ET.parse('sitemap.xml')
+          root = tree.getroot()
+          ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9', 'xh': 'http://www.w3.org/1999/xhtml'}
+          for u in root.findall('sm:url', ns):
+              loc = u.find('sm:loc', ns).text
+              if loc.endswith('.pdf'):
+                  continue
+              links = {l.attrib['hreflang']: l.attrib['href'] for l in u.findall('xh:link', ns)}
+              assert links == expected_alts, f"sitemap {loc}: bad xhtml:link {links}"
+          print("All checks passed.")
+          PY
+
+      - name: Stage public site files
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r index.html ar de css assets app.js i18n.js favicon.svg robots.txt sitemap.xml CNAME _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

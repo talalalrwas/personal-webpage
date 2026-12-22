@@ -1,116 +1,34 @@
 document.documentElement.classList.add('js-enabled');
 
 document.addEventListener('DOMContentLoaded', () => {
-    const SUPPORTED_LANGS = ['en', 'ar', 'de'];
-    const STORAGE_KEY = 'mtmr_lang';
     const translations = window.SITE_TRANSLATIONS || {};
+    const pageLang = document.documentElement.lang;
+    const activeDict = translations[pageLang] || translations.en || {};
 
     const getByPath = (obj, path) => {
         if (!obj || !path) return undefined;
         return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
     };
 
-    const getInitialLang = () => {
-        const params = new URLSearchParams(window.location.search);
-        const urlLang = params.get('lang');
-        if (SUPPORTED_LANGS.includes(urlLang)) return urlLang;
-        try {
-            const stored = window.localStorage.getItem(STORAGE_KEY);
-            if (SUPPORTED_LANGS.includes(stored)) return stored;
-        } catch {
-            // Ignore storage errors (e.g. private browsing restrictions)
-        }
-        return SUPPORTED_LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
-    };
+    // Redirect legacy ?lang=ar / ?lang=de links to static localized pages
+    const params = new URLSearchParams(window.location.search);
+    const legacyLang = params.get('lang');
+    if (pageLang === 'en' && (legacyLang === 'ar' || legacyLang === 'de')) {
+        window.location.replace(`${legacyLang}/${window.location.hash}`);
+        return;
+    }
 
-    let currentLang = getInitialLang();
-    let copyResetTimer;
-
-    const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
-    const copyBtn = document.getElementById('copy-email-btn');
-    const copyLabel = document.getElementById('copy-email-label');
-    const copyStatus = document.getElementById('copy-status');
-    const metaDesc = document.querySelector('meta[name="description"]');
-
-    const applyLanguage = (lang, { persist = false, updateUrl = false } = {}) => {
-        const nextLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
-        const dict = translations[nextLang];
-        if (!dict) return;
-
-        currentLang = nextLang;
-        document.documentElement.lang = nextLang;
-        document.documentElement.dir = dict.dir || (nextLang === 'ar' ? 'rtl' : 'ltr');
-
-        if (dict.meta) {
-            if (dict.meta.title) document.title = dict.meta.title;
-            if (metaDesc && dict.meta.description) {
-                metaDesc.setAttribute('content', dict.meta.description);
-            }
-        }
-
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-            const val = getByPath(dict, el.getAttribute('data-i18n'));
-            if (typeof val === 'string') {
-                el.textContent = val;
-            }
-        });
-
-        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-            const val = getByPath(dict, el.getAttribute('data-i18n-html'));
-            if (typeof val === 'string') {
-                el.innerHTML = val;
-            }
-        });
-
-        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
-            const val = getByPath(dict, el.getAttribute('data-i18n-aria'));
-            if (typeof val === 'string') {
-                el.setAttribute('aria-label', val);
-            }
-        });
-
-        // Reset copy button label to match the active language
-        if (copyBtn && copyLabel) {
-            clearTimeout(copyResetTimer);
-            copyBtn.classList.remove('is-copied');
-            copyLabel.textContent = getByPath(dict, 'contact.copy') || 'Copy';
-            if (copyStatus) copyStatus.textContent = '';
-        }
-
-        langButtons.forEach((btn) => {
-            btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === nextLang));
-        });
-
-        if (persist) {
-            try {
-                window.localStorage.setItem(STORAGE_KEY, nextLang);
-            } catch {
-                // Ignore storage errors
-            }
-        }
-
-        if (updateUrl && window.history && window.history.replaceState) {
-            const url = new URL(window.location.href);
-            if (nextLang === 'en') {
-                url.searchParams.delete('lang');
-            } else {
-                url.searchParams.set('lang', nextLang);
-            }
-            window.history.replaceState({}, '', url.toString());
-        }
-    };
-
-    langButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const chosen = btn.getAttribute('data-lang');
-            if (chosen && chosen !== currentLang) {
-                applyLanguage(chosen, { persist: true, updateUrl: true });
+    // Preserve active section hash when switching between static localized pages
+    document.querySelectorAll('.lang-switcher a[href]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const currentHash = window.location.hash;
+            if (currentHash && link.getAttribute('aria-current') !== 'page') {
+                const baseHref = link.getAttribute('href').split('#')[0];
+                link.setAttribute('href', `${baseHref}${currentHash}`);
             }
         });
     });
-
-    // Apply initial language immediately on load
-    applyLanguage(currentLang);
 
     // Keep copyright year current without relying on hardcoded replacement
     const yearEl = document.getElementById('current-year');
@@ -147,14 +65,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Copy email to clipboard with localized, accessible feedback
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-email-label');
+    const copyStatus = document.getElementById('copy-status');
+
     if (copyBtn && copyLabel) {
+        let copyResetTimer;
         copyBtn.addEventListener('click', async () => {
             const email = copyBtn.getAttribute('data-email') || '';
-            const dict = translations[currentLang] || translations.en || {};
-            const copiedLabel = getByPath(dict, 'contact.copied') || 'Copied';
-            const copyDefaultLabel = getByPath(dict, 'contact.copy') || 'Copy';
-            const successTpl = getByPath(dict, 'contact.copySuccess') || 'Copied {email} to clipboard.';
-            const errorTpl = getByPath(dict, 'contact.copyError') || 'Unable to copy automatically. Email: {email}';
+            const copiedLabel = getByPath(activeDict, 'contact.copied') || 'Copied';
+            const copyDefaultLabel = getByPath(activeDict, 'contact.copy') || 'Copy';
+            const successTpl = getByPath(activeDict, 'contact.copySuccess') || 'Copied {email} to clipboard.';
+            const errorTpl = getByPath(activeDict, 'contact.copyError') || 'Unable to copy automatically. Email: {email}';
 
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {

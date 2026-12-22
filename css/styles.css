@@ -182,7 +182,9 @@ ol {
 }
 
 .lang-btn {
-    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: 0;
     background: transparent;
     color: var(--text-muted);
@@ -194,6 +196,7 @@ ol {
     border-radius: 4px;
     cursor: pointer;
     line-height: 1.2;
+    text-decoration: none;
     transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
 }
 
@@ -201,7 +204,7 @@ ol {
     color: var(--text);
 }
 
-.lang-btn[aria-pressed="true"] {
+.lang-btn[aria-current="page"] {
     background: var(--accent-soft);
     color: var(--accent);
 }

@@ -12,11 +12,17 @@
     <meta name="author" content="Mhd. Talal Alrwas">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://mtmr.sy/">
+    <link rel="alternate" hreflang="en" href="https://mtmr.sy/">
+    <link rel="alternate" hreflang="ar" href="https://mtmr.sy/ar/">
+    <link rel="alternate" hreflang="de" href="https://mtmr.sy/de/">
+    <link rel="alternate" hreflang="x-default" href="https://mtmr.sy/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="mtmr.sy">
     <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="ar_SY">
+    <meta property="og:locale:alternate" content="de_DE">
     <meta property="og:url" content="https://mtmr.sy/">
     <meta property="og:title" content="Mhd. Talal Alrwas — Full-Stack Developer &amp; Software Engineering Student">
     <meta property="og:description" content="Full-stack web development (NestJS, React, Tailwind CSS) and Linux systems administration. Seeking internship or entry-level opportunities in software engineering or systems.">
@@ -43,20 +49,6 @@
     <!-- Analytics -->
     <script data-goatcounter="https://personal-website-talalalrwas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-    <!-- Prevent LTR/RTL flash before stylesheet and scripts load -->
-    <script>
-      (function () {
-        var supported = ['en', 'ar', 'de'];
-        var params = new URLSearchParams(window.location.search);
-        var urlLang = params.get('lang');
-        var stored = null;
-        try { stored = window.localStorage.getItem('mtmr_lang'); } catch (e) {}
-        var lang = supported.indexOf(urlLang) !== -1 ? urlLang : (supported.indexOf(stored) !== -1 ? stored : 'en');
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      })();
-    </script>
-
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,13 +67,14 @@
           "url": "https://mtmr.sy/",
           "name": "Mhd. Talal Alrwas",
           "alternateName": "mtmr.sy",
-          "inLanguage": "en"
+          "inLanguage": ["en", "ar", "de"]
         },
         {
           "@type": "ProfilePage",
           "@id": "https://mtmr.sy/#profilepage",
           "url": "https://mtmr.sy/",
           "name": "Mhd. Talal Alrwas — Full-Stack Developer & Software Engineering Student",
+          "inLanguage": "en",
           "isPartOf": {
             "@id": "https://mtmr.sy/#website"
           },
@@ -156,11 +149,11 @@
                     <a href="#contact" id="nav-contact" data-i18n="nav.contact">Contact</a>
                 </nav>
 
-                <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language" data-i18n-aria="a11y.langSwitcher" dir="ltr">
-                    <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
-                    <button type="button" class="lang-btn" id="lang-ar" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية">AR</button>
-                    <button type="button" class="lang-btn" id="lang-de" data-lang="de" aria-pressed="false" aria-label="Deutsch" title="Deutsch">DE</button>
-                </div>
+                <nav class="lang-switcher" id="lang-switcher" aria-label="Language" data-i18n-aria="a11y.langSwitcher" dir="ltr">
+                    <a href="./" class="lang-btn" id="lang-en" data-lang="en" hreflang="en" aria-current="page" aria-label="English" title="English">EN</a>
+                    <a href="ar/" class="lang-btn" id="lang-ar" data-lang="ar" hreflang="ar" aria-label="العربية" title="العربية">AR</a>
+                    <a href="de/" class="lang-btn" id="lang-de" data-lang="de" hreflang="de" aria-label="Deutsch" title="Deutsch">DE</a>
+                </nav>
 
                 <button
                     type="button"

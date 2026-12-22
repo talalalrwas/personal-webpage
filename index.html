@@ -43,10 +43,24 @@
     <!-- Analytics -->
     <script data-goatcounter="https://personal-website-talalalrwas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
+    <!-- Prevent LTR/RTL flash before stylesheet and scripts load -->
+    <script>
+      (function () {
+        var supported = ['en', 'ar', 'de'];
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var stored = null;
+        try { stored = window.localStorage.getItem('mtmr_lang'); } catch (e) {}
+        var lang = supported.indexOf(urlLang) !== -1 ? urlLang : (supported.indexOf(stored) !== -1 ? stored : 'en');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
 
@@ -124,41 +138,50 @@
 </head>
 
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to content</a>
 
     <header class="site-header" id="site-header">
         <div class="container header-inner">
-            <a href="#home" class="brand" id="brand-link" aria-label="mtmr.sy home">
+            <a href="#home" class="brand" id="brand-link" aria-label="mtmr.sy home" data-i18n-aria="a11y.brandHome">
                 <span class="brand-mark" aria-hidden="true"></span>
-                <span>mtmr.sy</span>
+                <span dir="ltr" translate="no">mtmr.sy</span>
             </a>
 
-            <button
-                type="button"
-                class="nav-toggle"
-                id="nav-toggle"
-                aria-expanded="false"
-                aria-controls="primary-nav"
-                aria-label="Toggle navigation menu"
-            >
-                <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                    <line x1="4" y1="7" x2="20" y2="7"></line>
-                    <line x1="4" y1="12" x2="20" y2="12"></line>
-                    <line x1="4" y1="17" x2="20" y2="17"></line>
-                </svg>
-                <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                </svg>
-            </button>
+            <div class="header-controls">
+                <nav class="primary-nav" id="primary-nav" aria-label="Primary" data-i18n-aria="a11y.navLabel">
+                    <a href="#about" id="nav-about" data-i18n="nav.about">About</a>
+                    <a href="#skills" id="nav-skills" data-i18n="nav.skills">Skills</a>
+                    <a href="#education" id="nav-education" data-i18n="nav.education">Education</a>
+                    <a href="#projects" id="nav-projects" data-i18n="nav.projects">Projects</a>
+                    <a href="#contact" id="nav-contact" data-i18n="nav.contact">Contact</a>
+                </nav>
 
-            <nav class="primary-nav" id="primary-nav" aria-label="Primary">
-                <a href="#about" id="nav-about">About</a>
-                <a href="#skills" id="nav-skills">Skills</a>
-                <a href="#education" id="nav-education">Education</a>
-                <a href="#projects" id="nav-projects">Projects</a>
-                <a href="#contact" id="nav-contact">Contact</a>
-            </nav>
+                <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language" data-i18n-aria="a11y.langSwitcher" dir="ltr">
+                    <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="true" aria-label="English" title="English">EN</button>
+                    <button type="button" class="lang-btn" id="lang-ar" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية">AR</button>
+                    <button type="button" class="lang-btn" id="lang-de" data-lang="de" aria-pressed="false" aria-label="Deutsch" title="Deutsch">DE</button>
+                </div>
+
+                <button
+                    type="button"
+                    class="nav-toggle"
+                    id="nav-toggle"
+                    aria-expanded="false"
+                    aria-controls="primary-nav"
+                    aria-label="Toggle navigation menu"
+                    data-i18n-aria="a11y.navToggle"
+                >
+                    <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -166,10 +189,10 @@
         <section id="home" class="hero" aria-labelledby="hero-heading">
             <div class="container hero-grid">
                 <div class="hero-main">
-                    <p class="hero-kicker">Damascus, Syria · Software Engineering</p>
-                    <h1 id="hero-heading" class="hero-title">Mhd. Talal Alrwas</h1>
-                    <p class="hero-subtitle">Full-Stack Web Development (NestJS · React · Tailwind CSS) &amp; Linux Systems Administration.</p>
-                    <p class="hero-lead">Software engineering student at Syrian Private University seeking internship or entry-level opportunities in software engineering or systems, especially in web development.</p>
+                    <p class="hero-kicker" data-i18n="hero.kicker">Damascus, Syria · Software Engineering</p>
+                    <h1 id="hero-heading" class="hero-title" data-i18n="hero.title">Mhd. Talal Alrwas</h1>
+                    <p class="hero-subtitle" data-i18n-html="hero.subtitle">Full-Stack Web Development (NestJS · React · Tailwind CSS) &amp; Linux Systems Administration.</p>
+                    <p class="hero-lead" data-i18n="hero.lead">Software engineering student at Syrian Private University seeking internship or entry-level opportunities in software engineering or systems, especially in web development.</p>
 
                     <div class="hero-actions">
                         <a href="assets/Mhd-Talal-Alrwas-CV.pdf" class="btn btn-primary" id="hero-resume-btn" target="_blank" rel="noopener noreferrer">
@@ -179,14 +202,14 @@
                                 <line x1="12" y1="18" x2="12" y2="12"></line>
                                 <polyline points="9 15 12 18 15 15"></polyline>
                             </svg>
-                            <span>Resume (PDF)</span>
+                            <span data-i18n="hero.resumeBtn">Resume (PDF)</span>
                         </a>
                         <a href="#contact" class="btn btn-secondary" id="hero-contact-btn">
-                            <span>Get in touch</span>
+                            <span data-i18n="hero.contactBtn">Get in touch</span>
                         </a>
                         <a href="https://github.com/talalalrwas/" class="text-link" id="hero-github-link" target="_blank" rel="noopener noreferrer">
-                            <span>GitHub</span>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <span dir="ltr" translate="no" data-i18n="hero.githubLink">GitHub</span>
+                            <svg class="dir-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <line x1="7" y1="17" x2="17" y2="7"></line>
                                 <polyline points="7 7 17 7 17 17"></polyline>
                             </svg>
@@ -194,27 +217,27 @@
                     </div>
                 </div>
 
-                <aside class="profile-ledger" aria-label="Profile overview">
+                <aside class="profile-ledger" aria-label="Profile overview" data-i18n-aria="a11y.profileOverview">
                     <dl class="ledger-list">
                         <div class="ledger-row">
-                            <dt>Focus</dt>
-                            <dd>Full-Stack Web Development</dd>
+                            <dt data-i18n="ledger.focusLabel">Focus</dt>
+                            <dd data-i18n="ledger.focusValue">Full-Stack Web Development</dd>
                         </div>
                         <div class="ledger-row">
-                            <dt>Stack</dt>
-                            <dd>NestJS · React · Tailwind CSS</dd>
+                            <dt data-i18n="ledger.stackLabel">Stack</dt>
+                            <dd dir="ltr" data-i18n="ledger.stackValue">NestJS · React · Tailwind CSS</dd>
                         </div>
                         <div class="ledger-row">
-                            <dt>Systems</dt>
-                            <dd>Linux &amp; Systems Administration</dd>
+                            <dt data-i18n="ledger.systemsLabel">Systems</dt>
+                            <dd data-i18n="ledger.systemsValue">Linux &amp; Systems Administration</dd>
                         </div>
                         <div class="ledger-row">
-                            <dt>Education</dt>
-                            <dd>B.E. Software Engineering, SPU</dd>
+                            <dt data-i18n="ledger.educationLabel">Education</dt>
+                            <dd data-i18n="ledger.educationValue">B.E. Software Engineering, SPU</dd>
                         </div>
                         <div class="ledger-row">
-                            <dt>Status</dt>
-                            <dd>Seeking internships &amp; entry-level</dd>
+                            <dt data-i18n="ledger.statusLabel">Status</dt>
+                            <dd data-i18n="ledger.statusValue">Seeking internships &amp; entry-level</dd>
                         </div>
                     </dl>
                 </aside>
@@ -224,13 +247,13 @@
         <section id="about" class="section" aria-labelledby="about-heading">
             <div class="container section-split">
                 <div class="section-aside">
-                    <p class="section-index">01</p>
-                    <h2 id="about-heading" class="section-title">About</h2>
+                    <p class="section-index" dir="ltr">01</p>
+                    <h2 id="about-heading" class="section-title" data-i18n="about.title">About</h2>
                 </div>
                 <div class="section-body prose reveal">
-                    <p>I’m a software engineering student at Syrian Private University in Damascus, Syria. My current focus is full-stack web development, particularly <strong>NestJS</strong>, <strong>React</strong>, and <strong>Tailwind CSS</strong>.</p>
-                    <p>Linux is my primary operating system, and I’m passionate about systems administration and software systems engineering. Beyond the web, my practical project experience includes Android app development and desktop applications built with <strong>Qt 5</strong> and <strong>C++</strong>.</p>
-                    <p>I’m currently seeking internship or entry-level opportunities in software engineering or systems—especially in web development—where I can contribute to real products and keep sharpening my craft.</p>
+                    <p data-i18n-html="about.p1">I’m a software engineering student at Syrian Private University in Damascus, Syria. My current focus is full-stack web development, particularly <strong dir="ltr">NestJS</strong>, <strong dir="ltr">React</strong>, and <strong dir="ltr">Tailwind CSS</strong>.</p>
+                    <p data-i18n-html="about.p2">Linux is my primary operating system, and I’m passionate about systems administration and software systems engineering. Beyond the web, my practical project experience includes Android app development and desktop applications built with <strong dir="ltr">Qt 5</strong> and <strong dir="ltr">C++</strong>.</p>
+                    <p data-i18n="about.p3">I’m currently seeking internship or entry-level opportunities in software engineering or systems—especially in web development—where I can contribute to real products and keep sharpening my craft.</p>
                 </div>
             </div>
         </section>
@@ -238,40 +261,40 @@
         <section id="skills" class="section" aria-labelledby="skills-heading">
             <div class="container section-split">
                 <div class="section-aside">
-                    <p class="section-index">02</p>
-                    <h2 id="skills-heading" class="section-title">Skills &amp; Tools</h2>
+                    <p class="section-index" dir="ltr">02</p>
+                    <h2 id="skills-heading" class="section-title" data-i18n="skills.title">Skills &amp; Tools</h2>
                 </div>
                 <div class="section-body">
                     <div class="skills-columns reveal">
                         <div class="skill-group">
-                            <h3 class="skill-group-title">Web Development</h3>
+                            <h3 class="skill-group-title" data-i18n="skills.groupWeb">Web Development</h3>
                             <ul class="skill-list">
-                                <li class="skill-primary">Full-Stack Development</li>
-                                <li class="skill-primary">NestJS</li>
-                                <li>React</li>
-                                <li>Tailwind CSS</li>
+                                <li class="skill-primary" data-i18n="skills.fullStack">Full-Stack Development</li>
+                                <li class="skill-primary" dir="ltr" translate="no">NestJS</li>
+                                <li dir="ltr" translate="no">React</li>
+                                <li dir="ltr" translate="no">Tailwind CSS</li>
                             </ul>
                         </div>
 
                         <div class="skill-group">
-                            <h3 class="skill-group-title">Systems &amp; Tooling</h3>
+                            <h3 class="skill-group-title" data-i18n="skills.groupSystems">Systems &amp; Tooling</h3>
                             <ul class="skill-list">
-                                <li class="skill-primary">Software Systems Engineering</li>
-                                <li>Linux</li>
-                                <li>Systems Administration</li>
-                                <li>Bash</li>
-                                <li>Git</li>
-                                <li>Neovim</li>
+                                <li class="skill-primary" data-i18n="skills.systemsEng">Software Systems Engineering</li>
+                                <li dir="ltr" translate="no">Linux</li>
+                                <li data-i18n="skills.sysAdmin">Systems Administration</li>
+                                <li dir="ltr" translate="no">Bash</li>
+                                <li dir="ltr" translate="no">Git</li>
+                                <li dir="ltr" translate="no">Neovim</li>
                             </ul>
                         </div>
 
                         <div class="skill-group">
-                            <h3 class="skill-group-title">Desktop &amp; Mobile</h3>
+                            <h3 class="skill-group-title" data-i18n="skills.groupDesktop">Desktop &amp; Mobile</h3>
                             <ul class="skill-list">
-                                <li>C / C++</li>
-                                <li>Qt 5</li>
-                                <li>Android App Development</li>
-                                <li>Python</li>
+                                <li dir="ltr" translate="no">C / C++</li>
+                                <li dir="ltr" translate="no">Qt 5</li>
+                                <li data-i18n="skills.android">Android App Development</li>
+                                <li dir="ltr" translate="no">Python</li>
                             </ul>
                         </div>
                     </div>
@@ -282,28 +305,28 @@
         <section id="education" class="section" aria-labelledby="education-heading">
             <div class="container section-split">
                 <div class="section-aside">
-                    <p class="section-index">03</p>
-                    <h2 id="education-heading" class="section-title">Education</h2>
+                    <p class="section-index" dir="ltr">03</p>
+                    <h2 id="education-heading" class="section-title" data-i18n="education.title">Education</h2>
                 </div>
                 <div class="section-body">
                     <ol class="timeline reveal">
                         <li class="timeline-item">
                             <div class="timeline-meta">
-                                <time datetime="2024-10">Oct 2024</time> — <time datetime="2029-07">Jul 2029</time>
+                                <time datetime="2024-10" data-i18n="education.spuDateStart">Oct 2024</time> — <time datetime="2029-07" data-i18n="education.spuDateEnd">Jul 2029</time>
                             </div>
                             <div class="timeline-content">
-                                <h3 class="timeline-title">Syrian Private University (SPU)</h3>
-                                <p class="timeline-degree">Bachelor of Engineering (BE), Computer Software Engineering</p>
-                                <p class="timeline-location">Damascus, Syria</p>
+                                <h3 class="timeline-title" data-i18n="education.spuName">Syrian Private University (SPU)</h3>
+                                <p class="timeline-degree" data-i18n="education.spuDegree">Bachelor of Engineering (BE), Computer Software Engineering</p>
+                                <p class="timeline-location" data-i18n="education.spuLocation">Damascus, Syria</p>
                             </div>
                         </li>
                         <li class="timeline-item">
                             <div class="timeline-meta">
-                                <time datetime="2022">2022</time> — <time datetime="2024-06">Jun 2024</time>
+                                <time datetime="2022" data-i18n="education.geelDateStart">2022</time> — <time datetime="2024-06" data-i18n="education.geelDateEnd">Jun 2024</time>
                             </div>
                             <div class="timeline-content">
-                                <h3 class="timeline-title">Geel AlGhad Institute</h3>
-                                <p class="timeline-degree">General Secondary Education Certificate — Scientific Section</p>
+                                <h3 class="timeline-title" data-i18n="education.geelName">Geel AlGhad Institute</h3>
+                                <p class="timeline-degree" data-i18n="education.geelDegree">General Secondary Education Certificate — Scientific Section</p>
                             </div>
                         </li>
                     </ol>
@@ -315,12 +338,12 @@
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <p class="section-index">04</p>
-                        <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+                        <p class="section-index" dir="ltr">04</p>
+                        <h2 id="projects-heading" class="section-title" data-i18n="projects.title">Selected Projects</h2>
                     </div>
                     <a href="https://github.com/talalalrwas?tab=repositories" class="text-link" id="all-repos-link" target="_blank" rel="noopener noreferrer">
-                        <span>All repositories on GitHub</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <span data-i18n="projects.allRepos">All repositories on GitHub</span>
+                        <svg class="dir-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="7" y1="17" x2="17" y2="7"></line>
                             <polyline points="7 7 17 7 17 17"></polyline>
                         </svg>
@@ -331,15 +354,15 @@
                     <article class="project-card reveal">
                         <a href="https://github.com/talalalrwas/ocr-grab" class="project-card-link" id="project-ocr-grab" target="_blank" rel="noopener noreferrer">
                             <div class="project-top">
-                                <span class="project-kind">Linux · Desktop Utility</span>
-                                <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <span class="project-kind" data-i18n="projects.ocrKind">Linux · Desktop Utility</span>
+                                <svg class="project-arrow dir-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="7" y1="17" x2="17" y2="7"></line>
                                     <polyline points="7 7 17 7 17 17"></polyline>
                                 </svg>
                             </div>
-                            <h3 class="project-title">OCR Grab</h3>
-                            <p class="project-desc">Lightweight X11 screenshot utility built in C with GTK3 and Tesseract. Select a region interactively and copy extracted text directly to your clipboard.</p>
-                            <ul class="tech-list" aria-label="Technologies used">
+                            <h3 class="project-title" dir="ltr" translate="no">OCR Grab</h3>
+                            <p class="project-desc" data-i18n-html="projects.ocrDesc">Lightweight X11 screenshot utility built in C with GTK3 and Tesseract. Select a region interactively and copy extracted text directly to your clipboard.</p>
+                            <ul class="tech-list" dir="ltr" translate="no" aria-label="Technologies used" data-i18n-aria="a11y.techUsed">
                                 <li>C</li>
                                 <li>GTK3</li>
                                 <li>Tesseract</li>
@@ -351,15 +374,15 @@
                     <article class="project-card reveal">
                         <a href="https://github.com/talalalrwas/academic-lifecycle-planner" class="project-card-link" id="project-campusos" target="_blank" rel="noopener noreferrer">
                             <div class="project-top">
-                                <span class="project-kind">Web App · Frontend</span>
-                                <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <span class="project-kind" data-i18n="projects.campusKind">Web App · Frontend</span>
+                                <svg class="project-arrow dir-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="7" y1="17" x2="17" y2="7"></line>
                                     <polyline points="7 7 17 7 17 17"></polyline>
                                 </svg>
                             </div>
-                            <h3 class="project-title">CampusOS</h3>
-                            <p class="project-desc">Single-page academic lifecycle planner for degree progress, prerequisites, assignments, and scheduling with IndexedDB storage and AES-256-GCM encrypted backups.</p>
-                            <ul class="tech-list" aria-label="Technologies used">
+                            <h3 class="project-title" dir="ltr" translate="no">CampusOS</h3>
+                            <p class="project-desc" data-i18n-html="projects.campusDesc">Single-page academic lifecycle planner for degree progress, prerequisites, assignments, and scheduling with IndexedDB storage and AES-256-GCM encrypted backups.</p>
+                            <ul class="tech-list" dir="ltr" translate="no" aria-label="Technologies used" data-i18n-aria="a11y.techUsed">
                                 <li>React</li>
                                 <li>TypeScript</li>
                                 <li>Vite</li>
@@ -371,15 +394,15 @@
                     <article class="project-card reveal">
                         <a href="https://github.com/talalalrwas/ecom-upstream" class="project-card-link" id="project-ecom-upstream" target="_blank" rel="noopener noreferrer">
                             <div class="project-top">
-                                <span class="project-kind">Web · Monorepo Template</span>
-                                <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <span class="project-kind" data-i18n="projects.ecomKind">Web · Monorepo Template</span>
+                                <svg class="project-arrow dir-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="7" y1="17" x2="17" y2="7"></line>
                                     <polyline points="7 7 17 7 17 17"></polyline>
                                 </svg>
                             </div>
-                            <h3 class="project-title">E-Commerce Upstream</h3>
-                            <p class="project-desc">Self-hosted full-stack e-commerce boilerplate designed for upstream/downstream storefront updates, featuring Next.js, Express.js, Drizzle ORM, and PostgreSQL.</p>
-                            <ul class="tech-list" aria-label="Technologies used">
+                            <h3 class="project-title" data-i18n="projects.ecomTitle">E-Commerce Upstream</h3>
+                            <p class="project-desc" data-i18n-html="projects.ecomDesc">Self-hosted full-stack e-commerce boilerplate designed for upstream/downstream storefront updates, featuring Next.js, Express.js, Drizzle ORM, and PostgreSQL.</p>
+                            <ul class="tech-list" dir="ltr" translate="no" aria-label="Technologies used" data-i18n-aria="a11y.techUsed">
                                 <li>Next.js</li>
                                 <li>Express.js</li>
                                 <li>Drizzle ORM</li>
@@ -391,15 +414,15 @@
                     <article class="project-card reveal">
                         <a href="https://github.com/talalalrwas/bash-web-monitor" class="project-card-link" id="project-bash-web-monitor" target="_blank" rel="noopener noreferrer">
                             <div class="project-top">
-                                <span class="project-kind">Shell · Automation</span>
-                                <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <span class="project-kind" data-i18n="projects.bashKind">Shell · Automation</span>
+                                <svg class="project-arrow dir-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <line x1="7" y1="17" x2="17" y2="7"></line>
                                     <polyline points="7 7 17 7 17 17"></polyline>
                                 </svg>
                             </div>
-                            <h3 class="project-title">Bash Web Monitor</h3>
-                            <p class="project-desc">Simple shell utility using curl and md5sum to watch websites for content changes, sending desktop notifications or Discord webhook alerts.</p>
-                            <ul class="tech-list" aria-label="Technologies used">
+                            <h3 class="project-title" dir="ltr" translate="no">Bash Web Monitor</h3>
+                            <p class="project-desc" data-i18n-html="projects.bashDesc">Simple shell utility using curl and md5sum to watch websites for content changes, sending desktop notifications or Discord webhook alerts.</p>
+                            <ul class="tech-list" dir="ltr" translate="no" aria-label="Technologies used" data-i18n-aria="a11y.techUsed">
                                 <li>Bash</li>
                                 <li>Linux</li>
                                 <li>curl</li>
@@ -408,72 +431,72 @@
                     </article>
                 </div>
 
-                <p class="projects-note">Selected public repositories from GitHub. Additional practical coursework includes Android applications and desktop apps built with Qt 5 and C++.</p>
+                <p class="projects-note" data-i18n="projects.note">Selected public repositories from GitHub. Additional practical coursework includes Android applications and desktop apps built with Qt 5 and C++.</p>
             </div>
         </section>
 
         <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
             <div class="container section-split">
                 <div class="section-aside">
-                    <p class="section-index">05</p>
-                    <h2 id="contact-heading" class="section-title">Connect</h2>
+                    <p class="section-index" dir="ltr">05</p>
+                    <h2 id="contact-heading" class="section-title" data-i18n="contact.title">Connect</h2>
                 </div>
                 <div class="section-body contact-inner reveal">
-                    <p class="contact-lead">Seeking internship or entry-level opportunities in software engineering or systems—especially web development. Feel free to reach out directly.</p>
+                    <p class="contact-lead" data-i18n="contact.lead">Seeking internship or entry-level opportunities in software engineering or systems—especially web development. Feel free to reach out directly.</p>
 
-                <address class="contact-address">
-                    <div class="email-row">
-                        <a href="mailto:talalalrwas@keemail.me" class="contact-email" id="contact-email-link">talalalrwas@keemail.me</a>
-                        <button type="button" class="copy-btn" id="copy-email-btn" data-email="talalalrwas@keemail.me" aria-label="Copy email address">
-                            <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                            </svg>
-                            <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polyline points="20 6 9 17 4 12"></polyline>
-                            </svg>
-                            <span id="copy-email-label">Copy</span>
-                        </button>
-                    </div>
-                    <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
-                </address>
+                    <address class="contact-address">
+                        <div class="email-row">
+                            <a href="mailto:talalalrwas@keemail.me" class="contact-email" id="contact-email-link" dir="ltr" translate="no">talalalrwas@keemail.me</a>
+                            <button type="button" class="copy-btn" id="copy-email-btn" data-email="talalalrwas@keemail.me" aria-label="Copy email address" data-i18n-aria="a11y.copyEmailAria">
+                                <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span id="copy-email-label" data-i18n="contact.copy">Copy</span>
+                            </button>
+                        </div>
+                        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+                    </address>
 
-                <ul class="social-links" aria-label="Social and profile links">
-                    <li>
-                        <a href="https://www.linkedin.com/in/talal-alrwas" id="social-linkedin" target="_blank" rel="noopener noreferrer">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
-                            </svg>
-                            <span>LinkedIn</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/talalalrwas/" id="social-github" target="_blank" rel="noopener noreferrer">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
-                            </svg>
-                            <span>GitHub</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://x.com/AlrwasTalal" id="social-x" target="_blank" rel="noopener noreferrer">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-                            </svg>
-                            <span>X</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="assets/Mhd-Talal-Alrwas-CV.pdf" id="social-resume" target="_blank" rel="noopener noreferrer">
-                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                <polyline points="14 2 14 8 20 8"></polyline>
-                                <line x1="8" y1="13" x2="16" y2="13"></line>
-                                <line x1="8" y1="17" x2="13" y2="17"></line>
-                            </svg>
-                            <span>Resume PDF</span>
-                        </a>
-                    </li>
+                    <ul class="social-links" aria-label="Social and profile links" data-i18n-aria="a11y.socialLinks">
+                        <li>
+                            <a href="https://www.linkedin.com/in/talal-alrwas" id="social-linkedin" target="_blank" rel="noopener noreferrer">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                                </svg>
+                                <span dir="ltr" translate="no">LinkedIn</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/talalalrwas/" id="social-github" target="_blank" rel="noopener noreferrer">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+                                </svg>
+                                <span dir="ltr" translate="no">GitHub</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/AlrwasTalal" id="social-x" target="_blank" rel="noopener noreferrer">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                                </svg>
+                                <span dir="ltr" translate="no">X</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="assets/Mhd-Talal-Alrwas-CV.pdf" id="social-resume" target="_blank" rel="noopener noreferrer">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                                    <line x1="8" y1="17" x2="13" y2="17"></line>
+                                </svg>
+                                <span data-i18n="contact.resumePdf">Resume PDF</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
@@ -482,11 +505,12 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p>© <span id="current-year">2026</span> Mhd. Talal Alrwas · Damascus, Syria</p>
-            <a href="#home" class="footer-top" id="back-to-top">Back to top ↑</a>
+            <p>© <span id="current-year">2026</span> <span data-i18n="footer.copy">Mhd. Talal Alrwas · Damascus, Syria</span></p>
+            <a href="#home" class="footer-top" id="back-to-top" data-i18n="footer.backToTop">Back to top ↑</a>
         </div>
     </footer>
 
+    <script src="i18n.js" defer></script>
     <script src="app.js" defer></script>
 </body>
 
